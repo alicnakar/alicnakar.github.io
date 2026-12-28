@@ -1,15 +1,1142 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yumak Havuç Peşinde</title>
-<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:3rem auto;padding:0 1rem;text-align:center;color:#222}img{border-radius:22%}h1{color:#e2731f}</style>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vuvid Studio — Yumak Havuç Peşinde &amp; Bağımsız Oyun Stüdyosu</title>
+  <meta name="description"
+    content="Vuvid Studio, çocuklar ve aileler için güvenli, eğlenceli 3D mobil oyunlar geliştirir. İlk oyunumuz Yumak Havuç Peşinde şimdi Google Play'de!">
+
+  <!-- favicon -->
+  <link rel="icon" href="./assets/images/yumak/ikon.png" type="image/png">
+
+  <!-- custom css link -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!-- google font link -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    .hero-banner {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      border: 2px solid hsla(42, 99%, 46%, 0.35);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .btn-outline.skewBg::before {
+      background-color: hsla(280, 25%, 10%, 0.75);
+      border: 2px solid var(--marigold);
+    }
+
+    .btn-outline {
+      color: var(--white);
+    }
+
+    .btn-outline:is(:hover, :focus) {
+      color: var(--xiketic);
+    }
+
+    .btn-outline.skewBg:is(:hover, :focus)::before {
+      background-color: var(--marigold);
+    }
+
+    .studio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border: 1px solid hsla(0, 0%, 100%, 0.12);
+      border-radius: 8px;
+      color: var(--light-gray-1);
+      font-family: var(--ff-oxanium);
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      background: hsla(280, 11%, 15%, 0.6);
+    }
+
+    .brand-pill ion-icon {
+      color: var(--marigold);
+      font-size: 1.8rem;
+    }
+
+    .live-match-player .player img {
+      border-radius: 12px;
+      border: 2px solid hsla(42, 99%, 46%, 0.3);
+    }
+  </style>
 </head>
-<body>
-<img src="yumak-havuc-pesinde/ikon.png" width="128" height="128" alt="Yumak Havuç Peşinde simgesi">
-<h1>Yumak Havuç Peşinde</h1>
-<p>Çocuklar için havuç toplama koşu oyunu.</p>
-<p><a href="yumak-havuc-pesinde/gizlilik.html">Gizlilik Politikası / Privacy Policy</a></p>
+
+<body id="top">
+
+  <!-- #HEADER -->
+  <header class="header">
+
+    <div class="header-top">
+      <div class="container">
+
+        <div class="countdown-text">
+          Vuvid Studio! Yeni Oyun <span class="span skewBg">YAYINDA</span> Yumak Havuç Peşinde
+        </div>
+
+        <div class="social-wrapper">
+
+          <p class="social-title">Bağlantılar :</p>
+
+          <ul class="social-list">
+
+            <li>
+              <a href="https://play.google.com/store/apps/details?id=com.yumakhavucpesinde" target="_blank"
+                rel="noopener noreferrer" class="social-link" aria-label="Google Play">
+                <ion-icon name="logo-google-playstore"></ion-icon>
+              </a>
+            </li>
+
+            <li>
+              <a href="https://github.com/alicnakar" target="_blank" rel="noopener noreferrer" class="social-link"
+                aria-label="GitHub">
+                <ion-icon name="logo-github"></ion-icon>
+              </a>
+            </li>
+
+            <li>
+              <a href="./yumak-havuc-pesinde/gizlilik.html" class="social-link" aria-label="Gizlilik Politikası">
+                <ion-icon name="shield-checkmark"></ion-icon>
+              </a>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+    </div>
+
+    <div class="header-bottom skewBg" data-header>
+      <div class="container">
+
+        <a href="#top" class="logo">Vuvid Studio</a>
+
+        <nav class="navbar" data-navbar>
+          <ul class="navbar-list">
+
+            <li class="navbar-item">
+              <a href="#home" class="navbar-link skewBg" data-nav-link>Ana Sayfa</a>
+            </li>
+
+            <li class="navbar-item">
+              <a href="#oyun" class="navbar-link skewBg" data-nav-link>Oyunumuz</a>
+            </li>
+
+            <li class="navbar-item">
+              <a href="#dunyalar" class="navbar-link skewBg" data-nav-link>Dünyalar</a>
+            </li>
+
+            <li class="navbar-item">
+              <a href="#ozellikler" class="navbar-link skewBg" data-nav-link>Özellikler</a>
+            </li>
+
+            <li class="navbar-item">
+              <a href="#blog" class="navbar-link skewBg" data-nav-link>Günlük</a>
+            </li>
+
+            <li class="navbar-item">
+              <a href="#iletisim" class="navbar-link skewBg" data-nav-link>İletişim</a>
+            </li>
+
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+
+          <a href="https://play.google.com/store/apps/details?id=com.yumakhavucpesinde" target="_blank"
+            rel="noopener noreferrer" class="cart-btn" aria-label="Google Play'de İndir" title="Google Play'de İndir">
+            <ion-icon name="logo-google-playstore"></ion-icon>
+          </a>
+
+          <button class="search-btn" aria-label="arama aç" data-search-toggler>
+            <ion-icon name="search-outline"></ion-icon>
+          </button>
+
+          <button class="nav-toggle-btn" aria-label="menüyü aç/kapat" data-nav-toggler>
+            <ion-icon name="menu-outline" class="menu"></ion-icon>
+            <ion-icon name="close-outline" class="close"></ion-icon>
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+
+  </header>
+
+
+  <!-- #SEARCH BOX -->
+  <div class="search-container" data-search-box>
+
+    <div class="input-wrapper">
+      <input type="search" name="search" aria-label="arama" placeholder="Oyun veya dünya ara..." class="search-field">
+
+      <button class="search-submit" aria-label="ara" data-search-toggler>
+        <ion-icon name="search-outline"></ion-icon>
+      </button>
+
+      <button class="search-close" aria-label="aramayı kapat" data-search-toggler></button>
+    </div>
+
+  </div>
+
+
+  <main>
+    <article>
+
+      <!-- #HERO -->
+      <section class="section hero" id="home" aria-label="ana sayfa"
+        style="background-image: url('./assets/images/hero-bg.jpg')">
+        <div class="container">
+
+          <div class="hero-content">
+
+            <p class="hero-subtitle">Vuvid Studio Sunar</p>
+
+            <h1 class="h1 hero-title">
+              Yumak <span class="span">Havuç</span> Peşinde
+            </h1>
+
+            <p class="hero-text">
+              Sevimli tavşan Yumak ile renkli dünyalarda koş, zıpla, havuçları topla ve kurnaz tilkiden kaç!
+              Çocuklar ve aileler için tasarlanmış güvenli, uygulama içi satın alma içermeyen 3D macera.
+            </p>
+
+            <div class="hero-actions">
+              <a href="https://play.google.com/store/apps/details?id=com.yumakhavucpesinde" target="_blank"
+                rel="noopener noreferrer" class="btn skewBg">
+                Google Play'de İndir
+              </a>
+              <a href="#dunyalar" class="btn btn-outline skewBg">
+                Dünyaları Keşfet
+              </a>
+            </div>
+
+          </div>
+
+          <figure class="hero-banner img-holder" style="--width: 1024; --height: 500;">
+            <img src="./assets/images/yumak/tanitim.png" width="1024" height="500"
+              alt="Yumak Havuç Peşinde tanıtım görseli" class="w-100">
+          </figure>
+
+        </div>
+      </section>
+
+
+      <!-- #BRAND / STUDIO HIGHLIGHTS -->
+      <section class="section brand" aria-label="stüdyo özellikleri">
+        <div class="container">
+
+          <ul class="has-scrollbar">
+
+            <li class="brand-item">
+              <div class="brand-pill">
+                <ion-icon name="game-controller"></ion-icon>
+                <span>Godot 4 Motoru</span>
+              </div>
+            </li>
+
+            <li class="brand-item">
+              <div class="brand-pill">
+                <ion-icon name="logo-android"></ion-icon>
+                <span>Android &amp; Tablet</span>
+              </div>
+            </li>
+
+            <li class="brand-item">
+              <div class="brand-pill">
+                <ion-icon name="shield-checkmark"></ion-icon>
+                <span>PEGI 3+ Aile Dostu</span>
+              </div>
+            </li>
+
+            <li class="brand-item">
+              <div class="brand-pill">
+                <ion-icon name="ban"></ion-icon>
+                <span>Satın Alma Yok</span>
+              </div>
+            </li>
+
+            <li class="brand-item">
+              <div class="brand-pill">
+                <ion-icon name="sparkles"></ion-icon>
+                <span>5 Farklı Dünya</span>
+              </div>
+            </li>
+
+            <li class="brand-item">
+              <div class="brand-pill">
+                <ion-icon name="heart"></ion-icon>
+                <span>Vuvid Studio</span>
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+
+      <div class="section-wrapper">
+
+        <!-- #LATEST GAME -->
+        <section class="section latest-game" id="oyun" aria-label="oyunumuz">
+          <div class="container">
+
+            <p class="section-subtitle">Stüdyo Vitrini</p>
+
+            <h2 class="h2 section-title">
+              Oyun &amp; <span class="span">Deneyim</span>
+            </h2>
+
+            <ul class="has-scrollbar">
+
+              <li class="scrollbar-item">
+                <div class="latest-game-card">
+
+                  <figure class="card-banner img-holder" style="--width: 400; --height: 470;">
+                    <img src="./assets/images/yumak/ekran_acilis.png" width="400" height="470" loading="lazy"
+                      alt="Yumak Havuç Peşinde açılış ekranı" class="img-cover">
+                  </figure>
+
+                  <div class="card-content">
+
+                    <a href="https://play.google.com/store/apps/details?id=com.yumakhavucpesinde" target="_blank"
+                      rel="noopener noreferrer" class="card-badge skewBg">Koşu / Aksiyon</a>
+
+                    <h3 class="h3">
+                      <a href="https://play.google.com/store/apps/details?id=com.yumakhavucpesinde" target="_blank"
+                        rel="noopener noreferrer" class="card-title">Yumak Havuç <span class="span">Peşinde</span></a>
+                    </h3>
+
+                    <p class="card-price">
+                      Platform : <span class="span">Ücretsiz (Android)</span>
+                    </p>
+
+                  </div>
+
+                </div>
+              </li>
+
+              <li class="scrollbar-item">
+                <div class="latest-game-card">
+
+                  <figure class="card-banner img-holder" style="--width: 400; --height: 470;">
+                    <img src="./assets/images/yumak/gardirop.png" width="400" height="470" loading="lazy"
+                      alt="Yumak gardırop ve şirin kıyafetler" class="img-cover">
+                  </figure>
+
+                  <div class="card-content">
+
+                    <a href="#ozellikler" class="card-badge skewBg">Kişiselleştirme</a>
+
+                    <h3 class="h3">
+                      <a href="#ozellikler" class="card-title">Şirin <span class="span">Gardırop</span></a>
+                    </h3>
+
+                    <p class="card-price">
+                      Kilit Açma : <span class="span">Toplanan Havuçlarla</span>
+                    </p>
+
+                  </div>
+
+                </div>
+              </li>
+
+              <li class="scrollbar-item">
+                <div class="latest-game-card">
+
+                  <figure class="card-banner img-holder" style="--width: 400; --height: 470;">
+                    <img src="./assets/images/yumak/kaykay_motor.png" width="400" height="470" loading="lazy"
+                      alt="Kaykay ve hızlı sürüş" class="img-cover">
+                  </figure>
+
+                  <div class="card-content">
+
+                    <a href="#ozellikler" class="card-badge skewBg">Güçlendiriciler</a>
+
+                    <h3 class="h3">
+                      <a href="#ozellikler" class="card-title">Roket &amp; <span class="span">Kaykay</span></a>
+                    </h3>
+
+                    <p class="card-price">
+                      Aksiyon : <span class="span">Yüksek Hız Modu</span>
+                    </p>
+
+                  </div>
+
+                </div>
+              </li>
+
+            </ul>
+
+          </div>
+        </section>
+
+
+        <!-- #LIVE SHOWCASE -->
+        <section class="section live-match" aria-label="oynanış vitrini">
+          <div class="container">
+
+            <h2 class="h2 section-title">
+              Oynanış <span class="span">Vitrini</span>
+            </h2>
+
+            <figure class="live-match-banner img-holder" style="--width: 800; --height: 470;">
+
+              <img src="./assets/images/yumak/tablet_menu.png" width="800" height="470" loading="lazy"
+                alt="Yumak Havuç Peşinde tablet menü görünümü" class="img-cover">
+
+              <a href="https://play.google.com/store/apps/details?id=com.yumakhavucpesinde" target="_blank"
+                rel="noopener noreferrer" class="play-btn" aria-label="Google Play'de Görüntüle">
+                <ion-icon name="play"></ion-icon>
+              </a>
+
+            </figure>
+
+            <div class="live-match-player">
+
+              <figure class="player player-1 img-holder" style="--width: 406; --height: 277;">
+                <img src="./assets/images/yumak/ekran_menu.png" width="406" height="277" loading="lazy"
+                  alt="Ana menü ekranı" class="w-100">
+              </figure>
+
+              <div class="live-match-detail">
+
+                <p class="live-match-subtitle">Yaş Sınırı &amp; Güvenlik</p>
+
+                <time class="live-match-time" datetime="2026">3+ PEGI</time>
+
+              </div>
+
+              <figure class="player player-2 img-holder" style="--width: 400; --height: 305;">
+                <img src="./assets/images/yumak/ekran_devam.png" width="400" height="305" loading="lazy"
+                  alt="Oyun içi devam ekranı" class="w-100">
+              </figure>
+
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+
+      <!-- #FEATURED WORLDS -->
+      <section class="section featured-game" id="dunyalar" aria-label="oyun dünyaları">
+        <div class="container">
+
+          <h2 class="h2 section-title">
+            Keşfedilecek <span class="span">Dünyalar</span>
+          </h2>
+
+          <ul class="has-scrollbar">
+
+            <li class="scrollbar-item">
+              <div class="featured-game-card">
+
+                <figure class="card-banner img-holder" style="--width: 450; --height: 600;">
+                  <img src="./assets/images/yumak/dunya_cayir.png" width="450" height="600" loading="lazy"
+                    alt="Yeşil Çayır dünyası" class="img-cover">
+                </figure>
+
+                <div class="card-content">
+
+                  <h3 class="h3">
+                    <a href="#dunyalar" class="card-title" tabindex="-1">
+                      Yeşil <span class="span">Çayır</span>
+                    </a>
+                  </h3>
+
+                  <span class="card-meta">
+                    <ion-icon name="leaf"></ion-icon>
+                    <span class="span">Başlangıç Parkuru &amp; Havuç Tarlaları</span>
+                  </span>
+
+                </div>
+
+                <div class="card-content-overlay">
+
+                  <img src="./assets/images/yumak/ikon.png" width="48" height="48" loading="lazy" alt=""
+                    class="card-icon" style="border-radius: 12px;">
+
+                  <h3 class="h3">
+                    <a href="#dunyalar" class="card-title">
+                      Yeşil <span class="span">Çayır</span>
+                    </a>
+                  </h3>
+
+                  <span class="card-meta">
+                    <ion-icon name="leaf"></ion-icon>
+                    <span class="span">Güneşli Yollar ve Ahşap Köprüler</span>
+                  </span>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li class="scrollbar-item">
+              <div class="featured-game-card">
+
+                <figure class="card-banner img-holder" style="--width: 450; --height: 600;">
+                  <img src="./assets/images/yumak/dunya_seker.png" width="450" height="600" loading="lazy"
+                    alt="Şeker Diyarı" class="img-cover">
+                </figure>
+
+                <div class="card-content">
+
+                  <h3 class="h3">
+                    <a href="#dunyalar" class="card-title" tabindex="-1">
+                      Şeker <span class="span">Diyarı</span>
+                    </a>
+                  </h3>
+
+                  <span class="card-meta">
+                    <ion-icon name="ice-cream"></ion-icon>
+                    <span class="span">Renkli Adalar &amp; Tatlı Engeller</span>
+                  </span>
+
+                </div>
+
+                <div class="card-content-overlay">
+
+                  <img src="./assets/images/yumak/ikon.png" width="48" height="48" loading="lazy" alt=""
+                    class="card-icon" style="border-radius: 12px;">
+
+                  <h3 class="h3">
+                    <a href="#dunyalar" class="card-title">
+                      Şeker <span class="span">Diyarı</span>
+                    </a>
+                  </h3>
+
+                  <span class="card-meta">
+                    <ion-icon name="ice-cream"></ion-icon>
+                    <span class="span">Tavşan Arkadaşlarını Kurtar</span>
+                  </span>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li class="scrollbar-item">
+              <div class="featured-game-card">
+
+                <figure class="card-banner img-holder" style="--width: 450; --height: 600;">
+                  <img src="./assets/images/yumak/dunya_lav.png" width="450" height="600" loading="lazy"
+                    alt="Lav Kalesi" class="img-cover">
+                </figure>
+
+                <div class="card-content">
+
+                  <h3 class="h3">
+                    <a href="#dunyalar" class="card-title" tabindex="-1">
+                      Lav <span class="span">Kalesi</span>
+                    </a>
+                  </h3>
+
+                  <span class="card-meta">
+                    <ion-icon name="flame"></ion-icon>
+                    <span class="span">Heyecanlı Köprüler &amp; Hızlı Zıplayışlar</span>
+                  </span>
+
+                </div>
+
+                <div class="card-content-overlay">
+
+                  <img src="./assets/images/yumak/ikon.png" width="48" height="48" loading="lazy" alt=""
+                    class="card-icon" style="border-radius: 12px;">
+
+                  <h3 class="h3">
+                    <a href="#dunyalar" class="card-title">
+                      Lav <span class="span">Kalesi</span>
+                    </a>
+                  </h3>
+
+                  <span class="card-meta">
+                    <ion-icon name="flame"></ion-icon>
+                    <span class="span">Zamanlamayı Yakala, Tilkiden Kaç</span>
+                  </span>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li class="scrollbar-item">
+              <div class="featured-game-card">
+
+                <figure class="card-banner img-holder" style="--width: 450; --height: 600;">
+                  <img src="./assets/images/yumak/dunya_maden.png" width="450" height="600" loading="lazy"
+                    alt="Maden Ocağı" class="img-cover">
+                </figure>
+
+                <div class="card-content">
+
+                  <h3 class="h3">
+                    <a href="#dunyalar" class="card-title" tabindex="-1">
+                      Maden <span class="span">Ocağı</span>
+                    </a>
+                  </h3>
+
+                  <span class="card-meta">
+                    <ion-icon name="diamond"></ion-icon>
+                    <span class="span">Gizli Elmaslar &amp; Vagon Rayları</span>
+                  </span>
+
+                </div>
+
+                <div class="card-content-overlay">
+
+                  <img src="./assets/images/yumak/ikon.png" width="48" height="48" loading="lazy" alt=""
+                    class="card-icon" style="border-radius: 12px;">
+
+                  <h3 class="h3">
+                    <a href="#dunyalar" class="card-title">
+                      Maden <span class="span">Ocağı</span>
+                    </a>
+                  </h3>
+
+                  <span class="card-meta">
+                    <ion-icon name="diamond"></ion-icon>
+                    <span class="span">Elmasları Topla, Görevleri Tamamla</span>
+                  </span>
+
+                </div>
+
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+
+      <!-- #POWER-UPS & FEATURES -->
+      <section class="section shop" id="ozellikler" aria-label="güçlendiriciler"
+        style="background-image: url('./assets/images/shop-bg.jpg')">
+        <div class="container">
+
+          <h2 class="h2 section-title">
+            Güçlendiriciler &amp; <span class="span">Özellikler</span>
+          </h2>
+
+          <p class="section-text">
+            Yumak'ın macerasında toplayabileceğin güçlendiriciler ve şirin kıyafetler tamamen oyun içi havuçlarla açılır;
+            gerçek para ile satış yoktur.
+          </p>
+
+          <ul class="has-scrollbar">
+
+            <li class="scrollbar-item">
+              <div class="shop-card">
+
+                <figure class="card-banner img-holder" style="--width: 300; --height: 260;">
+                  <img src="./assets/images/yumak/ekran_devam.png" width="300" height="260" loading="lazy"
+                    alt="Roket Çanta" class="img-cover">
+                </figure>
+
+                <div class="card-content">
+
+                  <a href="#ozellikler" class="card-badge skewBg">Güçlendirici</a>
+
+                  <h3 class="h3">
+                    <a href="#ozellikler" class="card-title">Roket Çanta</a>
+                  </h3>
+
+                  <div class="card-wrapper">
+                    <p class="card-price">Oyun İçi</p>
+
+                    <span class="card-btn" aria-label="Roket">
+                      <ion-icon name="rocket"></ion-icon>
+                    </span>
+                  </div>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li class="scrollbar-item">
+              <div class="shop-card">
+
+                <figure class="card-banner img-holder" style="--width: 300; --height: 260;">
+                  <img src="./assets/images/yumak/kaykay_motor.png" width="300" height="260" loading="lazy"
+                    alt="Hızlı Kaykay" class="img-cover">
+                </figure>
+
+                <div class="card-content">
+
+                  <a href="#ozellikler" class="card-badge skewBg">Araç</a>
+
+                  <h3 class="h3">
+                    <a href="#ozellikler" class="card-title">Hızlı Kaykay</a>
+                  </h3>
+
+                  <div class="card-wrapper">
+                    <p class="card-price">Oyun İçi</p>
+
+                    <span class="card-btn" aria-label="Hız">
+                      <ion-icon name="flash"></ion-icon>
+                    </span>
+                  </div>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li class="scrollbar-item">
+              <div class="shop-card">
+
+                <figure class="card-banner img-holder" style="--width: 300; --height: 260;">
+                  <img src="./assets/images/yumak/gardirop.png" width="300" height="260" loading="lazy"
+                    alt="Özel Kıyafetler" class="img-cover">
+                </figure>
+
+                <div class="card-content">
+
+                  <a href="#ozellikler" class="card-badge skewBg">Gardırop</a>
+
+                  <h3 class="h3">
+                    <a href="#ozellikler" class="card-title">Şirin Kıyafetler</a>
+                  </h3>
+
+                  <div class="card-wrapper">
+                    <p class="card-price">Havuç ile Aç</p>
+
+                    <span class="card-btn" aria-label="Kıyafet">
+                      <ion-icon name="shirt"></ion-icon>
+                    </span>
+                  </div>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li class="scrollbar-item">
+              <div class="shop-card">
+
+                <figure class="card-banner img-holder" style="--width: 300; --height: 260;">
+                  <img src="./assets/images/yumak/dunya_cayir.png" width="300" height="260" loading="lazy"
+                    alt="Sezon Görevleri" class="img-cover">
+                </figure>
+
+                <div class="card-content">
+
+                  <a href="#ozellikler" class="card-badge skewBg">Görevler</a>
+
+                  <h3 class="h3">
+                    <a href="#ozellikler" class="card-title">Sezon Ödülleri</a>
+                  </h3>
+
+                  <div class="card-wrapper">
+                    <p class="card-price">Ücretsiz</p>
+
+                    <span class="card-btn" aria-label="Ödül">
+                      <ion-icon name="trophy"></ion-icon>
+                    </span>
+                  </div>
+
+                </div>
+
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+
+      <!-- #BLOG / DEVLOG -->
+      <section class="section blog" id="blog" aria-label="geliştirici günlüğü">
+        <div class="container">
+
+          <h2 class="h2 section-title">
+            Geliştirici <span class="span">Günlüğü</span>
+          </h2>
+
+          <p class="section-text">
+            Vuvid Studio'dan en son güncellemeler, tasarım kararları ve Yumak Havuç Peşinde haberleri.
+          </p>
+
+          <ul class="blog-list">
+
+            <li>
+              <div class="blog-card">
+
+                <figure class="card-banner img-holder" style="--width: 400; --height: 290;">
+                  <img src="./assets/images/yumak/ekran_acilis.png" width="400" height="290" loading="lazy"
+                    alt="Yumak Havuç Peşinde Google Play'de" class="img-cover">
+                </figure>
+
+                <div class="card-content">
+
+                  <ul class="card-meta-list">
+
+                    <li class="card-meta-item">
+                      <ion-icon name="person-outline"></ion-icon>
+                      <span class="item-text">Vuvid Studio</span>
+                    </li>
+
+                    <li class="card-meta-item">
+                      <ion-icon name="calendar-outline"></ion-icon>
+                      <time datetime="2026-12-07" class="item-text">7 Aralık 2026</time>
+                    </li>
+
+                  </ul>
+
+                  <h3>
+                    <a href="https://play.google.com/store/apps/details?id=com.yumakhavucpesinde" target="_blank"
+                      rel="noopener noreferrer" class="card-title">Yumak Havuç Peşinde Android'de!</a>
+                  </h3>
+
+                  <p class="card-text">
+                    Okuma bilmeden oynanabilen simgeler, basit kaydırma kontrolleri ve 3D dünyalarla ilk oyunumuz yayında.
+                  </p>
+
+                  <a href="https://play.google.com/store/apps/details?id=com.yumakhavucpesinde" target="_blank"
+                    rel="noopener noreferrer" class="card-link">
+                    <span class="span">Mağazada Gör</span>
+                    <ion-icon name="caret-forward"></ion-icon>
+                  </a>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="blog-card">
+
+                <figure class="card-banner img-holder" style="--width: 400; --height: 290;">
+                  <img src="./assets/images/yumak/ekran_menu.png" width="400" height="290" loading="lazy"
+                    alt="Çocuklar için güvenli oyun tasarımı" class="img-cover">
+                </figure>
+
+                <div class="card-content">
+
+                  <ul class="card-meta-list">
+
+                    <li class="card-meta-item">
+                      <ion-icon name="person-outline"></ion-icon>
+                      <span class="item-text">Vuvid Studio</span>
+                    </li>
+
+                    <li class="card-meta-item">
+                      <ion-icon name="calendar-outline"></ion-icon>
+                      <time datetime="2026-12-07" class="item-text">7 Aralık 2026</time>
+                    </li>
+
+                  </ul>
+
+                  <h3>
+                    <a href="./yumak-havuc-pesinde/gizlilik.html" class="card-title">Çocuklar İçin Güvenli Tasarım</a>
+                  </h3>
+
+                  <p class="card-text">
+                    Kişisel veri toplamayan, ebeveyn kapısına sahip ve yalnızca isteğe bağlı ödüllü reklam sunan aile dostu yapı.
+                  </p>
+
+                  <a href="./yumak-havuc-pesinde/gizlilik.html" class="card-link">
+                    <span class="span">Gizlilik Politikası</span>
+                    <ion-icon name="caret-forward"></ion-icon>
+                  </a>
+
+                </div>
+
+              </div>
+            </li>
+
+            <li>
+              <div class="blog-card">
+
+                <figure class="card-banner img-holder" style="--width: 400; --height: 290;">
+                  <img src="./assets/images/yumak/dunya_seker.png" width="400" height="290" loading="lazy"
+                    alt="Yeni biyomlar ve dünyalar" class="img-cover">
+                </figure>
+
+                <div class="card-content">
+
+                  <ul class="card-meta-list">
+
+                    <li class="card-meta-item">
+                      <ion-icon name="person-outline"></ion-icon>
+                      <span class="item-text">Vuvid Studio</span>
+                    </li>
+
+                    <li class="card-meta-item">
+                      <ion-icon name="calendar-outline"></ion-icon>
+                      <time datetime="2026-12-28" class="item-text">28 Aralık 2026</time>
+                    </li>
+
+                  </ul>
+
+                  <h3>
+                    <a href="#dunyalar" class="card-title">5 Renkli Biyom ve Sezon Ödülleri</a>
+                  </h3>
+
+                  <p class="card-text">
+                    Yeşil Çayır, Gece Ormanı, Karlı Köy, Şeker Diyarı ve Maden Ocağı arasında kesintisiz macera.
+                  </p>
+
+                  <a href="#dunyalar" class="card-link">
+                    <span class="span">Dünyaları Gör</span>
+                    <ion-icon name="caret-forward"></ion-icon>
+                  </a>
+
+                </div>
+
+              </div>
+            </li>
+
+          </ul>
+
+        </div>
+      </section>
+
+
+      <!-- #NEWSLETTER -->
+      <section class="newsletter" id="iletisim" aria-label="bülten">
+        <div class="container">
+
+          <div class="newsletter-card">
+
+            <h2 class="h2">
+              Vuvid <span class="span">Bülten</span>
+            </h2>
+
+            <form action="#iletisim" class="newsletter-form"
+              onsubmit="event.preventDefault(); this.querySelector('.email-field').value=''; alert('Teşekkürler! Yeni oyun ve güncelleme duyuruları için kaydınız alındı.');">
+
+              <div class="input-wrapper skewBg">
+                <input type="email" name="email_address" aria-label="e-posta" placeholder="E-posta adresinizi girin..."
+                  required class="email-field">
+
+                <ion-icon name="mail-outline"></ion-icon>
+              </div>
+
+              <button type="submit" class="btn newsletter-btn skewBg">
+                <span class="span">Abone Ol</span>
+
+                <ion-icon name="paper-plane" aria-hidden="true"></ion-icon>
+              </button>
+
+            </form>
+
+          </div>
+
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+  <!-- #FOOTER -->
+  <footer class="footer">
+
+    <div class="footer-top">
+      <div class="container">
+
+        <div class="footer-brand">
+
+          <a href="#top" class="logo">Vuvid Studio</a>
+
+          <p class="footer-text">
+            Çocuklar ve aileler için güvenli, renkli ve eğlenceli 3D mobil oyunlar geliştiren bağımsız oyun stüdyosu.
+          </p>
+
+          <ul class="contact-list">
+
+            <li class="contact-item">
+              <div class="contact-icon">
+                <ion-icon name="globe"></ion-icon>
+              </div>
+
+              <a href="https://alicnakar.github.io" class="item-text">Web : alicnakar.github.io</a>
+            </li>
+
+            <li class="contact-item">
+              <div class="contact-icon">
+                <ion-icon name="logo-google-playstore"></ion-icon>
+              </div>
+
+              <a href="https://play.google.com/store/apps/details?id=com.yumakhavucpesinde" target="_blank"
+                rel="noopener noreferrer" class="item-text">Google Play : Yumak Havuç Peşinde</a>
+            </li>
+
+            <li class="contact-item">
+              <div class="contact-icon">
+                <ion-icon name="document-text"></ion-icon>
+              </div>
+
+              <a href="./app-ads.txt" class="item-text">Reklam Yetkilendirme : app-ads.txt</a>
+            </li>
+
+          </ul>
+
+        </div>
+
+        <ul class="footer-list">
+
+          <li>
+            <p class="footer-list-title">Oyun &amp; Dünyalar</p>
+          </li>
+
+          <li>
+            <a href="#oyun" class="footer-link">Yumak Havuç Peşinde</a>
+          </li>
+
+          <li>
+            <a href="#dunyalar" class="footer-link">Yeşil Çayır &amp; Orman</a>
+          </li>
+
+          <li>
+            <a href="#dunyalar" class="footer-link">Şeker Diyarı</a>
+          </li>
+
+          <li>
+            <a href="#dunyalar" class="footer-link">Lav Kalesi &amp; Maden</a>
+          </li>
+
+          <li>
+            <a href="#ozellikler" class="footer-link">Güçlendiriciler</a>
+          </li>
+
+        </ul>
+
+        <ul class="footer-list">
+
+          <li>
+            <p class="footer-list-title">Yasal &amp; Destek</p>
+          </li>
+
+          <li>
+            <a href="./yumak-havuc-pesinde/gizlilik.html" class="footer-link">Gizlilik Politikası</a>
+          </li>
+
+          <li>
+            <a href="./yumak-havuc-pesinde/gizlilik.html" class="footer-link">Privacy Policy (EN)</a>
+          </li>
+
+          <li>
+            <a href="./app-ads.txt" class="footer-link">app-ads.txt</a>
+          </li>
+
+          <li>
+            <a href="https://play.google.com/store/apps/details?id=com.yumakhavucpesinde" target="_blank"
+              rel="noopener noreferrer" class="footer-link">Google Play Sayfası</a>
+          </li>
+
+        </ul>
+
+        <div class="footer-wrapper">
+
+          <div class="social-wrapper">
+
+            <p class="footer-list-title">Bizi Takip Edin</p>
+
+            <ul class="social-list">
+
+              <li>
+                <a href="https://play.google.com/store/apps/details?id=com.yumakhavucpesinde" target="_blank"
+                  rel="noopener noreferrer" class="social-link" style="background-color: #01875f" aria-label="Google Play">
+                  <ion-icon name="logo-google-playstore"></ion-icon>
+                </a>
+              </li>
+
+              <li>
+                <a href="https://github.com/alicnakar" target="_blank" rel="noopener noreferrer" class="social-link"
+                  style="background-color: #24292e" aria-label="GitHub">
+                  <ion-icon name="logo-github"></ion-icon>
+                </a>
+              </li>
+
+            </ul>
+
+          </div>
+
+          <div class="footer-newsletter">
+
+            <p class="footer-list-title">Haber Bülteni</p>
+
+            <form action="#iletisim" class="footer-newsletter"
+              onsubmit="event.preventDefault(); this.querySelector('.email-field').value=''; alert('Kaydınız alındı!');">
+              <input type="email" name="email_address" aria-label="e-posta" placeholder="E-posta adresiniz" required
+                class="email-field">
+
+              <button type="submit" class="footer-btn" aria-label="gönder">
+                <ion-icon name="rocket"></ion-icon>
+              </button>
+            </form>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+
+        <p class="copyright">
+          &copy; 2026 Vuvid Studio. Tüm Hakları Saklıdır. | <a href="./yumak-havuc-pesinde/gizlilik.html"
+            class="copyright-link">Gizlilik Politikası</a>
+        </p>
+
+      </div>
+    </div>
+
+  </footer>
+
+
+  <!-- #BACK TO TOP -->
+  <a href="#top" class="back-top-btn" aria-label="başa dön" data-back-top-btn>
+    <ion-icon name="caret-up"></ion-icon>
+  </a>
+
+
+  <!-- custom js link -->
+  <script src="./assets/js/script.js" defer></script>
+
+  <!-- ionicon link -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
 </body>
+
 </html>
