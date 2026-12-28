@@ -25,6 +25,119 @@
       --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.05);
     }
 
+    /* Interactive 3D Character Stage */
+    .stage-wrapper {
+      background-color: var(--parchment);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--divider);
+      overflow: hidden;
+      box-shadow: var(--shadow-product);
+    }
+
+    .stage-canvas-box {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f5f5f7 68%, #ebebf0 100%);
+      cursor: grab;
+    }
+
+    .stage-canvas-box:active {
+      cursor: grabbing;
+    }
+
+    .stage-canvas-box canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    .stage-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .stage-loading.hidden {
+      opacity: 0;
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 28px;
+      background-color: var(--canvas);
+      border-top: 1px solid var(--divider);
+    }
+
+    .char-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .char-tab {
+      appearance: none;
+      border: 1px solid var(--divider);
+      background-color: var(--parchment);
+      color: var(--ink);
+      font-family: var(--font-text);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .char-tab:hover {
+      border-color: #b8b8bf;
+    }
+
+    .char-tab.active {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .char-info {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 420px;
+    }
+
+    .char-info strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -498,9 +611,9 @@
       </a>
       <nav class="nav-links" aria-label="Ana menü">
         <a href="#oyun">Oyun</a>
+        <a href="#karakterler">3D Karakterler</a>
         <a href="#ozellikler">Özellikler</a>
         <a href="#galeri">Galeri</a>
-        <a href="#guvenlik">Güvenlik</a>
         <a href="./yumak-havuc-pesinde/gizlilik.html">Gizlilik</a>
       </nav>
       <a href="https://play.google.com/store/apps/details?id=com.yumakhavucpesinde" target="_blank" rel="noopener noreferrer" class="nav-cta">
@@ -547,6 +660,41 @@
           <div>
             <p class="metric-value">Tek Parmak</p>
             <p class="metric-label">Okuma gerektirmeyen kontrol</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Character Studio -->
+    <section class="section" id="karakterler">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">İnteraktif 3D</p>
+          <h2 class="display-title">Karakterlerle tanışın.</h2>
+          <p class="lead">Tavşan Yumak, kurnaz Tilki ve sevimli Kedi modellerini 360° döndürerek yakından inceleyin.</p>
+        </div>
+
+        <div class="stage-wrapper">
+          <div class="stage-canvas-box" id="stageBox">
+            <div class="stage-loading" id="stageLoading">3D model yükleniyor...</div>
+            <div class="stage-hint">Sürükleyerek 360° döndür · Kaydırarak yakınlaştır</div>
+          </div>
+
+          <div class="stage-bar">
+            <div class="char-tabs" role="tablist" aria-label="3D Karakter Seçimi">
+              <button type="button" class="char-tab active" data-char="tavsan" role="tab" aria-selected="true">
+                Tavşan (Yumak)
+              </button>
+              <button type="button" class="char-tab" data-char="tilki" role="tab" aria-selected="false">
+                Tilki
+              </button>
+              <button type="button" class="char-tab" data-char="kedi" role="tab" aria-selected="false">
+                Kedi
+              </button>
+            </div>
+            <p class="char-info" id="charDesc">
+              <strong>Tavşan Yumak:</strong> Oyunun sevimli kahramanı. Havuçları toplar, engellerin üzerinden zıplar ve gardıroptaki kıyafetleri giyer.
+            </p>
           </div>
         </div>
       </div>
@@ -787,5 +935,201 @@
     </div>
   </footer>
 
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const CHARACTERS = {
+      tavsan: {
+        url: './models/tavsan.glb',
+        desc: '<strong>Tavşan Yumak:</strong> Oyunun sevimli kahramanı. Havuçları toplar, engellerin üzerinden zıplar ve gardıroptaki kıyafetleri giyer.'
+      },
+      tilki: {
+        url: './models/tilki.glb',
+        desc: '<strong>Kurnaz Tilki:</strong> Yumak\'ın peşindeki hızlı rakip. Her dünyada engelleri aşarak seni yakalamaya çalışır.'
+      },
+      kedi: {
+        url: './models/kedi.glb',
+        desc: '<strong>Sevimli Kedi:</strong> Yumak dünyasının özel 3D karakterlerinden biri. Yakından incelemek için döndürebilirsin.'
+      }
+    };
+
+    const box = document.getElementById('stageBox');
+    const loadingEl = document.getElementById('stageLoading');
+    const descEl = document.getElementById('charDesc');
+    const tabs = document.querySelectorAll('.char-tab');
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(box.clientWidth, box.clientHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    box.prepend(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const camera = new THREE.PerspectiveCamera(36, box.clientWidth / box.clientHeight, 0.1, 100);
+    camera.position.set(0, 1.35, 4.2);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.enablePan = false;
+    controls.minDistance = 2.0;
+    controls.maxDistance = 6.5;
+    controls.maxPolarAngle = Math.PI * 0.52;
+    controls.target.set(0, 0.95, 0);
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.4;
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
+    keyLight.position.set(3, 6, 4);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xeef4ff, 0.7);
+    fillLight.position.set(-4, 3, -3);
+    scene.add(fillLight);
+
+    const shadowPlane = new THREE.Mesh(
+      new THREE.CircleGeometry(1.6, 48),
+      new THREE.ShadowMaterial({ opacity: 0.14 })
+    );
+    shadowPlane.rotation.x = -Math.PI / 2;
+    shadowPlane.receiveShadow = true;
+    scene.add(shadowPlane);
+
+    const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
+    const cache = {};
+    let currentGroup = null;
+    let mixer = null;
+    let loadToken = 0;
+
+    function fitModel(root) {
+      const bounds = new THREE.Box3().setFromObject(root);
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      bounds.getSize(size);
+      bounds.getCenter(center);
+
+      const maxDim = Math.max(size.x, size.y, size.z) || 1;
+      const scale = 1.9 / maxDim;
+      root.scale.setScalar(scale);
+
+      const scaledBounds = new THREE.Box3().setFromObject(root);
+      const scaledCenter = new THREE.Vector3();
+      scaledBounds.getCenter(scaledCenter);
+      root.position.x -= scaledCenter.x;
+      root.position.z -= scaledCenter.z;
+      root.position.y -= scaledBounds.min.y;
+
+      root.traverse((obj) => {
+        if (obj.isMesh) {
+          obj.castShadow = true;
+          obj.receiveShadow = true;
+        }
+      });
+    }
+
+    function showCharacter(key) {
+      const cfg = CHARACTERS[key];
+      if (!cfg) return;
+      const token = ++loadToken;
+      descEl.innerHTML = cfg.desc;
+      loadingEl.classList.remove('hidden');
+
+      const activate = (gltf) => {
+        if (token !== loadToken) return;
+        if (currentGroup) {
+          scene.remove(currentGroup);
+        }
+        if (mixer) {
+          mixer.stopAllAction();
+          mixer = null;
+        }
+
+        const model = gltf.scene;
+        scene.add(model);
+        currentGroup = model;
+
+        if (gltf.animations && gltf.animations.length > 0) {
+          mixer = new THREE.AnimationMixer(model);
+          const action = mixer.clipAction(gltf.animations[0]);
+          action.play();
+        }
+
+        loadingEl.classList.add('hidden');
+      };
+
+      if (cache[key]) {
+        activate(cache[key]);
+        return;
+      }
+
+      loader.load(
+        cfg.url,
+        (gltf) => {
+          fitModel(gltf.scene);
+          cache[key] = gltf;
+          activate(gltf);
+        },
+        undefined,
+        () => {
+          if (token === loadToken) {
+            loadingEl.textContent = '3D model yüklenemedi.';
+          }
+        }
+      );
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabs.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        showCharacter(btn.dataset.char);
+      });
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const delta = clock.getDelta();
+      if (mixer) mixer.update(delta);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    window.addEventListener('resize', () => {
+      if (!box.clientWidth || !box.clientHeight) return;
+      camera.aspect = box.clientWidth / box.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(box.clientWidth, box.clientHeight);
+    });
+
+    showCharacter('tavsan');
+    animate();
+  </script>
 </body>
 </html>
