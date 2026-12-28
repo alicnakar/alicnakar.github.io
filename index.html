@@ -10,20 +10,19 @@
     :root {
       --canvas: #ffffff;
       --parchment: #f5f5f7;
-      --pearl: #fafafc;
       --ink: #1d1d1f;
       --ink-secondary: #6e6e73;
       --ink-tertiary: #86868b;
       --blue: #0066cc;
       --blue-hover: #0071e3;
-      --hairline: #d2d2d7;
       --divider: #e8e8ed;
       --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
       --font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
       --radius-lg: 18px;
+      --radius-phone: 22px;
       --radius-pill: 9999px;
       --shadow-product: 0 24px 60px rgba(0, 0, 0, 0.12);
-      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.04);
+      --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.05);
     }
 
     *, *::before, *::after {
@@ -58,20 +57,20 @@
       height: auto;
     }
 
-    /* Frosted Sub-Nav (Apple 52px) */
+    /* Frosted Sub-Nav */
     .nav {
       position: sticky;
       top: 0;
       z-index: 50;
       height: 52px;
-      background-color: rgba(255, 255, 255, 0.82);
+      background-color: rgba(255, 255, 255, 0.84);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--divider);
     }
 
     .nav-inner {
-      max-width: 1024px;
+      max-width: 1040px;
       height: 100%;
       margin: 0 auto;
       padding: 0 22px;
@@ -81,21 +80,26 @@
       gap: 16px;
     }
 
-    .brand {
+    /* Typographic Wordmark */
+    .wordmark {
       display: inline-flex;
-      align-items: center;
-      gap: 10px;
+      align-items: baseline;
+      gap: 5px;
       font-family: var(--font-display);
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: -0.04em;
       color: var(--ink);
     }
 
-    .brand img {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
+    .wordmark-bold {
+      font-weight: 700;
+    }
+
+    .wordmark-light {
+      font-weight: 400;
+      color: var(--ink-secondary);
+      letter-spacing: -0.025em;
     }
 
     .nav-links {
@@ -124,7 +128,7 @@
       background-color: var(--blue-hover);
       color: #ffffff;
       font-size: 12px;
-      font-weight: 400;
+      font-weight: 500;
       padding: 6px 14px;
       border-radius: var(--radius-pill);
       transition: background-color 0.2s ease;
@@ -135,9 +139,13 @@
       background-color: var(--blue);
     }
 
-    /* Layout Containers */
+    /* Sections */
     .section {
-      padding: 80px 22px;
+      padding: 72px 22px;
+    }
+
+    .section-hero {
+      padding: 56px 22px 72px;
     }
 
     .section-parchment {
@@ -145,22 +153,24 @@
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1024px;
       margin: 0 auto;
     }
 
     .section-header {
       max-width: 680px;
-      margin: 0 auto 48px;
+      margin: 0 auto 44px;
       text-align: center;
     }
 
     .eyebrow {
       font-family: var(--font-display);
-      font-size: 17px;
+      font-size: 14px;
       font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       color: var(--ink-secondary);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .hero-title {
@@ -170,22 +180,22 @@
       line-height: 1.07;
       letter-spacing: -0.025em;
       color: var(--ink);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .display-title {
       font-family: var(--font-display);
-      font-size: clamp(32px, 4.5vw, 44px);
+      font-size: clamp(32px, 4.5vw, 42px);
       font-weight: 600;
       line-height: 1.1;
       letter-spacing: -0.02em;
       color: var(--ink);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .lead {
       font-family: var(--font-display);
-      font-size: clamp(19px, 2.5vw, 24px);
+      font-size: clamp(18px, 2.4vw, 23px);
       font-weight: 400;
       line-height: 1.35;
       letter-spacing: -0.01em;
@@ -198,7 +208,7 @@
       justify-content: center;
       align-items: center;
       gap: 16px;
-      margin-top: 28px;
+      margin-top: 26px;
     }
 
     .btn-primary {
@@ -211,7 +221,7 @@
       font-weight: 400;
       padding: 12px 24px;
       border-radius: var(--radius-pill);
-      transition: background-color 0.2s ease, transform 0.2s ease;
+      transition: background-color 0.2s ease;
     }
 
     .btn-primary:hover {
@@ -224,7 +234,6 @@
       gap: 4px;
       color: var(--blue);
       font-size: 17px;
-      font-weight: 400;
       padding: 12px 8px;
     }
 
@@ -232,26 +241,43 @@
       text-decoration: underline;
     }
 
-    /* Product Imagery */
+    /* Hero Media */
     .hero-media {
-      max-width: 920px;
-      margin: 48px auto 0;
+      max-width: 960px;
+      margin: 40px auto 0;
       border-radius: var(--radius-lg);
       overflow: hidden;
       box-shadow: var(--shadow-product);
       background-color: var(--parchment);
     }
 
-    .showcase-media {
-      max-width: 920px;
-      margin: 0 auto 56px;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-product);
-      background-color: var(--parchment);
+    /* Key Metrics Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 960px;
+      margin: 40px auto 0;
+      padding-top: 32px;
+      border-top: 1px solid var(--divider);
+      text-align: center;
     }
 
-    /* Bento Grid */
+    .metric-value {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    /* Bento Feature Cards (Horizontal Store Art) */
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -265,15 +291,32 @@
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .bento-card-media {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background-color: var(--parchment);
+    }
+
+    .bento-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .bento-card-body {
-      padding: 28px 28px 20px;
+      padding: 22px 24px 24px;
     }
 
     .bento-card-title {
       font-family: var(--font-display);
-      font-size: 24px;
+      font-size: 21px;
       font-weight: 600;
       line-height: 1.2;
       letter-spacing: -0.015em;
@@ -287,23 +330,53 @@
       color: var(--ink-secondary);
     }
 
-    .bento-card-media {
-      margin-top: auto;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
+    /* Vertical Phone Gallery */
+    .phone-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
     }
 
-    .bento-card-media img {
+    .phone-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .phone-frame {
+      border-radius: var(--radius-phone);
+      overflow: hidden;
+      border: 1px solid var(--divider);
+      box-shadow: var(--shadow-card);
+      background-color: var(--parchment);
+      aspect-ratio: 9 / 16;
+    }
+
+    .phone-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+
+    .phone-caption {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-align: center;
     }
 
     /* 3-Column Principles */
     .pillars {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 36px;
+      gap: 32px;
+    }
+
+    .pillar-card {
+      background-color: var(--canvas);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
     }
 
     .pillar-title {
@@ -332,7 +405,7 @@
     }
 
     .footer-inner {
-      max-width: 980px;
+      max-width: 1024px;
       margin: 0 auto;
     }
 
@@ -345,7 +418,7 @@
 
     .footer-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: 1.2fr 1fr 1fr 1fr;
       gap: 24px;
       margin-bottom: 28px;
     }
@@ -388,13 +461,23 @@
       text-decoration: underline;
     }
 
+    @media (max-width: 900px) {
+      .phone-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 768px) {
       .nav-links {
         display: none;
       }
 
-      .section {
-        padding: 56px 18px;
+      .section, .section-hero {
+        padding: 52px 18px;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .bento-grid,
@@ -409,133 +492,237 @@
 
   <header class="nav">
     <div class="nav-inner">
-      <a href="#top" class="brand">
-        <img src="./images/yumak/ikon.png" alt="Vuvid Studio">
-        <span>Vuvid Studio</span>
+      <a href="#top" class="wordmark" aria-label="Vuvid Studio">
+        <span class="wordmark-bold">Vuvid</span>
+        <span class="wordmark-light">Studio</span>
       </a>
       <nav class="nav-links" aria-label="Ana menü">
-        <a href="#yumak">Yumak</a>
-        <a href="#dunyalar">Dünyalar</a>
+        <a href="#oyun">Oyun</a>
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#galeri">Galeri</a>
         <a href="#guvenlik">Güvenlik</a>
         <a href="./yumak-havuc-pesinde/gizlilik.html">Gizlilik</a>
       </nav>
       <a href="https://play.google.com/store/apps/details?id=com.yumakhavucpesinde" target="_blank" rel="noopener noreferrer" class="nav-cta">
-        İndir
+        Google Play
       </a>
     </div>
   </header>
 
   <main id="top">
     <!-- Hero -->
-    <section class="section" id="yumak">
+    <section class="section-hero" id="oyun">
       <div class="container">
         <div class="section-header">
           <p class="eyebrow">Vuvid Studio</p>
           <h1 class="hero-title">Yumak Havuç Peşinde.</h1>
-          <p class="lead">Çocuklar ve aileler için tasarlanmış, sade ve güvenli 3D koşu macerası.</p>
+          <p class="lead">Sevimli tavşan Yumak ile havuçları topla, kurnaz tilkiden kaç ve renkli 3D dünyaları keşfet.</p>
           <div class="actions">
             <a href="https://play.google.com/store/apps/details?id=com.yumakhavucpesinde" target="_blank" rel="noopener noreferrer" class="btn-primary">
               Google Play'de İndir
             </a>
-            <a href="#dunyalar" class="btn-link">
-              Dünyaları keşfet &rsaquo;
+            <a href="#ozellikler" class="btn-link">
+              Oyunu incele &rsaquo;
             </a>
           </div>
         </div>
 
         <figure class="hero-media">
-          <img src="./images/yumak/tanitim.png" width="1024" height="500" alt="Yumak Havuç Peşinde tanıtım görseli">
+          <img src="./images/yumak/yatay/1_yumak.png" width="1920" height="1080" alt="Yumak Havuç Peşinde ana vitrin">
         </figure>
+
+        <div class="metrics">
+          <div>
+            <p class="metric-value">5 Dünya</p>
+            <p class="metric-label">Çayır, Orman, Kar, Şeker, Maden</p>
+          </div>
+          <div>
+            <p class="metric-value">PEGI 3+</p>
+            <p class="metric-label">Çocuklar ve aileler için güvenli</p>
+          </div>
+          <div>
+            <p class="metric-value">0₺ Satın Alma</p>
+            <p class="metric-label">Her şey havuçlarla açılır</p>
+          </div>
+          <div>
+            <p class="metric-value">Tek Parmak</p>
+            <p class="metric-label">Okuma gerektirmeyen kontrol</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Worlds Bento -->
-    <section class="section section-parchment" id="dunyalar">
+    <!-- Horizontal Feature Showcase (Bento) -->
+    <section class="section section-parchment" id="ozellikler">
       <div class="container">
         <div class="section-header">
-          <h2 class="display-title">Beş farklı dünya. Tek parmakla kontrol.</h2>
-          <p class="lead">Koş, zıpla, engellerin altından kay ve kurnaz tilkiye yakalanmadan havuçları topla.</p>
+          <h2 class="display-title">Her anı eğlenceli. Her detayı özenli.</h2>
+          <p class="lead">Beş farklı biyom, kano sürüşleri, süper güçlendiriciler ve sezon görevleriyle dolu macera.</p>
         </div>
 
         <div class="bento-grid">
           <article class="bento-card">
-            <div class="bento-card-body">
-              <h3 class="bento-card-title">Yeşil Çayır</h3>
-              <p class="bento-card-text">Güneşli yollar, ahşap köprüler ve havuç tarlalarıyla başlangıç parkuru.</p>
-            </div>
             <div class="bento-card-media">
-              <img src="./images/yumak/dunya_cayir.png" loading="lazy" alt="Yeşil Çayır dünyası">
+              <img src="./images/yumak/yatay/2_dunyalar.png" loading="lazy" alt="Beş farklı dünya">
+            </div>
+            <div class="bento-card-body">
+              <h3 class="bento-card-title">Beş Farklı Dünya</h3>
+              <p class="bento-card-text">Yeşil Çayır, Gece Ormanı, Karlı Köy, Şeker Diyarı ve Maden Ocağı boyunca kesintisiz koş.</p>
             </div>
           </article>
 
           <article class="bento-card">
-            <div class="bento-card-body">
-              <h3 class="bento-card-title">Şeker Diyarı</h3>
-              <p class="bento-card-text">Renkli adalar, tatlı engeller ve kurtarılmayı bekleyen tavşan arkadaşları.</p>
-            </div>
             <div class="bento-card-media">
-              <img src="./images/yumak/dunya_seker.png" loading="lazy" alt="Şeker Diyarı dünyası">
+              <img src="./images/yumak/yatay/3_zipla.png" loading="lazy" alt="Zıpla ve kay kontrolleri">
+            </div>
+            <div class="bento-card-body">
+              <h3 class="bento-card-title">Akıcı Kontroller</h3>
+              <p class="bento-card-text">Sağa sola geç, engellerin üzerinden zıpla, altından kay ve tilkiye yakalanma.</p>
             </div>
           </article>
 
           <article class="bento-card">
-            <div class="bento-card-body">
-              <h3 class="bento-card-title">Lav Kalesi</h3>
-              <p class="bento-card-text">Zamanlamayı test eden köprüler ve heyecanlı kaçış parkurları.</p>
-            </div>
             <div class="bento-card-media">
-              <img src="./images/yumak/dunya_lav.png" loading="lazy" alt="Lav Kalesi dünyası">
+              <img src="./images/yumak/yatay/4_kano.png" loading="lazy" alt="Kano macerası">
+            </div>
+            <div class="bento-card-body">
+              <h3 class="bento-card-title">Kano &amp; Özel Parkurlar</h3>
+              <p class="bento-card-text">Nehirlerde kano sür, maden raylarında vagonla hızlan ve gizli elmasları topla.</p>
             </div>
           </article>
 
           <article class="bento-card">
-            <div class="bento-card-body">
-              <h3 class="bento-card-title">Maden Ocağı</h3>
-              <p class="bento-card-text">Vagon rayları, gizli elmaslar ve sezon ödülleri.</p>
-            </div>
             <div class="bento-card-media">
-              <img src="./images/yumak/dunya_maden.png" loading="lazy" alt="Maden Ocağı dünyası">
+              <img src="./images/yumak/yatay/5_guc.png" loading="lazy" alt="Güçlendiriciler ve roket">
+            </div>
+            <div class="bento-card-body">
+              <h3 class="bento-card-title">Süper Güçlendiriciler</h3>
+              <p class="bento-card-text">Roket çanta, süper ayakkabı, mıknatıs ve kalkanla parkurlarda fark yarat.</p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-card-media">
+              <img src="./images/yumak/yatay/6_rekor.png" loading="lazy" alt="Görevler ve rekorlar">
+            </div>
+            <div class="bento-card-body">
+              <h3 class="bento-card-title">Görevler &amp; Sezon Ödülleri</h3>
+              <p class="bento-card-text">Günlük görevleri tamamla, seviye atla ve Yumak için yeni kıyafetlerin kilidini aç.</p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-card-media">
+              <img src="./images/yumak/tanitim.png" loading="lazy" alt="Yumak Havuç Peşinde tanıtım">
+            </div>
+            <div class="bento-card-body">
+              <h3 class="bento-card-title">Şirin Gardırop</h3>
+              <p class="bento-card-text">Toplanan havuçlarla pelerin, taç, gözlük ve sihirbaz şapkası gibi aksesuarları aç.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Safety & Craft -->
-    <section class="section" id="guvenlik">
+    <!-- Vertical Mobile Screenshots Gallery -->
+    <section class="section" id="galeri">
       <div class="container">
         <div class="section-header">
-          <h2 class="display-title">Güvenli tasarım. Sıfır satın alma.</h2>
-          <p class="lead">Okuma bilmeden oynanabilen simgeler ve aile dostu mimariyle geliştirildi.</p>
+          <h2 class="display-title">Oyundan kareler.</h2>
+          <p class="lead">Telefon ve tablet ekranları için özenle hazırlanmış dikey ve yatay arayüz.</p>
         </div>
 
-        <figure class="showcase-media">
-          <img src="./images/yumak/tablet_menu.png" loading="lazy" alt="Yumak Havuç Peşinde menü görünümü">
-        </figure>
+        <div class="phone-grid">
+          <figure class="phone-item">
+            <div class="phone-frame">
+              <img src="./images/yumak/dikey/1_menu.png" loading="lazy" alt="Ana menü">
+            </div>
+            <figcaption class="phone-caption">Ana Menü</figcaption>
+          </figure>
+
+          <figure class="phone-item">
+            <div class="phone-frame">
+              <img src="./images/yumak/dikey/2_cayir.png" loading="lazy" alt="Yeşil Çayır">
+            </div>
+            <figcaption class="phone-caption">Yeşil Çayır</figcaption>
+          </figure>
+
+          <figure class="phone-item">
+            <div class="phone-frame">
+              <img src="./images/yumak/dikey/3_orman.png" loading="lazy" alt="Gece Ormanı">
+            </div>
+            <figcaption class="phone-caption">Gece Ormanı</figcaption>
+          </figure>
+
+          <figure class="phone-item">
+            <div class="phone-frame">
+              <img src="./images/yumak/dikey/4_karli_koy.png" loading="lazy" alt="Karlı Köy">
+            </div>
+            <figcaption class="phone-caption">Karlı Köy</figcaption>
+          </figure>
+
+          <figure class="phone-item">
+            <div class="phone-frame">
+              <img src="./images/yumak/dikey/5_seker.png" loading="lazy" alt="Şeker Diyarı">
+            </div>
+            <figcaption class="phone-caption">Şeker Diyarı</figcaption>
+          </figure>
+
+          <figure class="phone-item">
+            <div class="phone-frame">
+              <img src="./images/yumak/dikey/6_kano.png" loading="lazy" alt="Kano Bölümü">
+            </div>
+            <figcaption class="phone-caption">Kano Macerası</figcaption>
+          </figure>
+
+          <figure class="phone-item">
+            <div class="phone-frame">
+              <img src="./images/yumak/dikey/7_roket.png" loading="lazy" alt="Roket Çanta">
+            </div>
+            <figcaption class="phone-caption">Roket Çanta</figcaption>
+          </figure>
+
+          <figure class="phone-item">
+            <div class="phone-frame">
+              <img src="./images/yumak/dikey/9_sonuc.png" loading="lazy" alt="Bölüm Sonu">
+            </div>
+            <figcaption class="phone-caption">Ödül &amp; Skor</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety & Studio Principles -->
+    <section class="section section-parchment" id="guvenlik">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="display-title">Önce güvenlik. Her zaman aile dostu.</h2>
+          <p class="lead">Vuvid Studio oyunları, çocukların gizliliğini ve oyun keyfini koruyacak şekilde tasarlanır.</p>
+        </div>
 
         <div class="pillars">
-          <div>
-            <h3 class="pillar-title">Aile Dostu (PEGI 3+)</h3>
-            <p class="pillar-text">Ad, e-posta veya konum gibi hiçbir kişisel veri toplanmaz. Dış bağlantılar ebeveyn sorusu arkasındadır.</p>
+          <div class="pillar-card">
+            <h3 class="pillar-title">Kişisel Veri Toplamaz</h3>
+            <p class="pillar-text">Ad, e-posta, konum veya fotoğraf gibi hiçbir kişisel bilgi istenmez. Hesap açma zorunluluğu yoktur.</p>
           </div>
-          <div>
-            <h3 class="pillar-title">Havuçlarla Açılan Gardırop</h3>
-            <p class="pillar-text">Uygulama içi satın alma yoktur. Tüm kıyafetler, roket çanta ve kaykay gibi güçlendiriciler oyun içi havuçlarla açılır.</p>
+          <div class="pillar-card">
+            <h3 class="pillar-title">Ebeveyn Kapısı</h3>
+            <p class="pillar-text">Oyun içindeki dış bağlantılara geçmeden önce mutlaka bir ebeveyn doğrulaması sorulur.</p>
           </div>
-          <div>
-            <h3 class="pillar-title">İsteğe Bağlı Ödüllü Reklam</h3>
-            <p class="pillar-text">Oyun akışını bölen zorunlu reklamlar bulunmaz; yalnızca oyuncunun seçtiği G dereceli ödüllü reklamlar gösterilir.</p>
+          <div class="pillar-card">
+            <h3 class="pillar-title">Yalnızca İsteğe Bağlı Reklam</h3>
+            <p class="pillar-text">Açılışta veya oyun ortasında kesinti yapan reklam yoktur; yalnızca isteğe bağlı ve G dereceli ödüllü reklam bulunur.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Final CTA -->
-    <section class="section section-parchment">
+    <section class="section">
       <div class="container">
         <div class="section-header" style="margin-bottom: 0;">
-          <h2 class="display-title">Maceraya katılın.</h2>
-          <p class="lead">Yumak Havuç Peşinde şimdi Android telefon ve tabletlerde ücretsiz.</p>
+          <h2 class="display-title">Havuç macerası seni bekliyor.</h2>
+          <p class="lead">Yumak Havuç Peşinde şimdi Google Play'de ücretsiz.</p>
           <div class="actions">
             <a href="https://play.google.com/store/apps/details?id=com.yumakhavucpesinde" target="_blank" rel="noopener noreferrer" class="btn-primary">
               Google Play'den İndir
@@ -557,11 +744,20 @@
 
       <div class="footer-grid">
         <div>
-          <p class="footer-heading">Vuvid Studio</p>
+          <p class="footer-heading">
+            <span class="wordmark" style="font-size: 15px;">
+              <span class="wordmark-bold">Vuvid</span>
+              <span class="wordmark-light">Studio</span>
+            </span>
+          </p>
+          <p style="margin-top: 8px; color: var(--ink-tertiary);">Çocuklar için sade, güvenli ve renkli 3D oyunlar.</p>
+        </div>
+        <div>
+          <p class="footer-heading">Oyun</p>
           <ul class="footer-list">
-            <li><a href="#yumak">Yumak Havuç Peşinde</a></li>
-            <li><a href="#dunyalar">Dünyalar</a></li>
-            <li><a href="#guvenlik">Güvenlik &amp; Tasarım</a></li>
+            <li><a href="#oyun">Yumak Havuç Peşinde</a></li>
+            <li><a href="#ozellikler">Özellikler</a></li>
+            <li><a href="#galeri">Ekran Görüntüleri</a></li>
           </ul>
         </div>
         <div>
